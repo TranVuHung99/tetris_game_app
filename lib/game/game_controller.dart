@@ -1,57 +1,25 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:tetris_app/game/game_board.dart';
+import 'package:tetris_app/game/game_state.dart';
 import 'package:tetris_app/game/tetromino.dart';
 
-final gameControllerProvider =
-    StateNotifierProvider<GameController, GameState>((ref) {
-  return GameController();
-});
+part 'game_controller.g.dart';
 
-class GameState {
-  final GameBoard gameBoard;
-  final Tetromino? currentPiece;
-  final int score;
-  final bool isGameOver;
-
-  GameState({
-    required this.gameBoard,
-    this.currentPiece,
-    this.score = 0,
-    this.isGameOver = false,
-  });
-
-  GameState copyWith({
-    GameBoard? gameBoard,
-    Tetromino? currentPiece,
-    int? score,
-    bool? isGameOver,
-  }) {
-    return GameState(
-      gameBoard: gameBoard ?? this.gameBoard,
-      currentPiece: currentPiece ?? this.currentPiece,
-      score: score ?? this.score,
-      isGameOver: isGameOver ?? this.isGameOver,
-    );
-  }
-}
-
-class GameController extends StateNotifier<GameState>
-    with WidgetsBindingObserver {
+@riverpod
+class GameController extends _$GameController with WidgetsBindingObserver {
   Timer? _timer;
 
-  GameController()
-      : super(GameState(gameBoard: GameBoard(rows: 20, columns: 10))) {
-    WidgetsBinding.instance.addObserver(this);
-  }
-
   @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _timer?.cancel();
-    super.dispose();
+  GameState build() {
+    ref.onDispose(() {
+      WidgetsBinding.instance.removeObserver(this);
+      _timer?.cancel();
+    });
+    WidgetsBinding.instance.addObserver(this);
+    return GameState(gameBoard: GameBoard(rows: 20, columns: 10));
   }
 
   @override
