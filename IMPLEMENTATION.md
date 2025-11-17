@@ -5,6 +5,7 @@ This document outlines the steps to implement the Tetris game as described in th
 ## Journal
 
 - **Phase 1 (2025-11-17):** Initialized the project, added dependencies (`flutter_riverpod`, `riverpod_generator`, `hive`, `hive_flutter`, `build_runner`), and cleaned up the boilerplate code. The project is now ready for the game logic implementation.
+- **Phase 2 (2025-11-17):** Implemented the core game logic, including the `GameBoard`, `Tetromino`, and `GameController` classes. The `GameController` was updated to use the latest Riverpod API (`Notifier` and `NotifierProvider`). Unit tests for the game logic have been added.
 
 *Chronological log will be added here as development progresses.*
 
@@ -27,17 +28,17 @@ After this phase, I will:
 
 ## Phase 2: Game Logic Implementation
 
-- [ ] Create the `GameBoard` class to manage the game grid.
-- [ ] Create the `Tetromino` class to represent the Tetris pieces.
-- [ ] Create the `GameController` class with the game loop, using Riverpod for state management.
-- [ ] Implement the pause and resume functionality in the `GameController` using `WidgetsBindingObserver`.
+- [x] Create the `GameBoard` class to manage the game grid.
+- [x] Create the `Tetromino` class to represent the Tetris pieces.
+- [x] Create the `GameController` class with the game loop, using Riverpod for state management.
+- [x] Implement the pause and resume functionality in the `GameController` using `WidgetsBindingObserver`.
 
 After this phase, I will:
-- [ ] Create/modify unit tests for the game logic.
-- [ ] Run `dart fix --apply` and `dart format .`.
-- [ ] Run tests to ensure they all pass.
-- [ ] Use `git diff` to verify changes and create a commit message for your approval.
-- [ ] Wait for your approval before committing and moving on.
+- [x] Create/modify unit tests for the game logic.
+- [x] Run `dart fix --apply` and `dart format .`.
+- [x] Run tests to ensure they all pass.
+- [x] Use `git diff` to verify changes and create a commit message for your approval.
+- [x] Wait for your approval before committing and moving on.
 
 ## Phase 3: UI Implementation
 
