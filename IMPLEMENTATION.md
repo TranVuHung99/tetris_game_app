@@ -4,26 +4,26 @@ This document outlines the steps to implement the Tetris game as described in th
 
 ## Journal
 
-This section will be updated after each phase to log actions taken, things learned, surprises, and deviations from the plan.
+- **Phase 1 (2025-11-17):** Initialized the project, added dependencies (`flutter_riverpod`, `riverpod_generator`, `hive`, `hive_flutter`, `build_runner`), and cleaned up the boilerplate code. The project is now ready for the game logic implementation.
 
 *Chronological log will be added here as development progresses.*
 
 ## Phase 1: Project Setup and Initialization
 
-- [ ] Add `flutter_riverpod`, `riverpod_generator`, `hive`, `hive_flutter`, and `build_runner` dependencies.
-- [ ] Remove the boilerplate counter app code from `lib/main.dart`.
-- [ ] Update the `pubspec.yaml` description to "A Tetris-like game built with Flutter." and set the version to `0.1.0`.
-- [ ] Create a placeholder `README.md` with a short description of the package.
-- [ ] Create a `CHANGELOG.md` file with the initial version `0.1.0`.
-- [ ] Commit the initial project structure to the `feature/flutter-tetris` branch.
+- [x] Add `flutter_riverpod`, `riverpod_generator`, `hive`, `hive_flutter`, and `build_runner` dependencies.
+- [x] Remove the boilerplate counter app code from `lib/main.dart`.
+- [x] Update the `pubspec.yaml` description to "A Tetris-like game built with Flutter." and set the version to `0.1.0`.
+- [x] Create a placeholder `README.md` with a short description of the package.
+- [x] Create a `CHANGELOG.md` file with the initial version `0.1.0`.
+- [x] Commit the initial project structure to the `feature/flutter-tetris` branch.
 
 After completing a task, if you added any TODOs to the code or didn't fully implement anything, make sure to add new tasks so that you can come back and complete them later.
 
 After this phase, I will:
-- [ ] Run `dart fix --apply` to clean up the code.
-- [ ] Run `dart format .` to ensure correct formatting.
-- [ ] Use `git diff` to verify the changes and create a suitable commit message for your approval.
-- [ ] Wait for your approval before committing the changes and moving to the next phase.
+- [x] Run `dart fix --apply` to clean up the code.
+- [x] Run `dart format .` to ensure correct formatting.
+- [x] Use `git diff` to verify the changes and create a suitable commit message for your approval.
+- [x] Wait for your approval before committing the changes and moving to the next phase.
 
 ## Phase 2: Game Logic Implementation
 
