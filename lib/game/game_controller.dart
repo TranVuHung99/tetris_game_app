@@ -2,24 +2,29 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:tetris_app/data/highscore_service.dart';
 import 'package:tetris_app/game/game_board.dart';
 import 'package:tetris_app/game/game_state.dart';
 import 'package:tetris_app/game/tetromino.dart';
 
 part 'game_controller.g.dart';
 
+
 @riverpod
 class GameController extends _$GameController with WidgetsBindingObserver {
   Timer? _timer;
+  late final HighscoreService _highscoreService;
 
   @override
   GameState build() {
+    _highscoreService = ref.read(highscoreServiceProvider);
     ref.onDispose(() {
       WidgetsBinding.instance.removeObserver(this);
       _timer?.cancel();
     });
     WidgetsBinding.instance.addObserver(this);
-    return GameState(gameBoard: GameBoard(rows: 20, columns: 10));
+    return GameState(
+        gameBoard: GameBoard(rows: 15, columns: 10));
   }
 
   @override
@@ -32,7 +37,10 @@ class GameController extends _$GameController with WidgetsBindingObserver {
   }
 
   void startGame() {
-    state = GameState(gameBoard: GameBoard(rows: 20, columns: 10));
+    _timer?.cancel();
+    state =
+        GameState(gameBoard: GameBoard(rows: 15, columns: 10), status: GameStatus.started);
+
     _spawnNewPiece();
     _timer = Timer.periodic(const Duration(milliseconds: 500), (timer) {
       _moveDown();
@@ -40,11 +48,13 @@ class GameController extends _$GameController with WidgetsBindingObserver {
   }
 
   void pauseGame() {
+    state = state.copyWith(status: GameStatus.pause);
     _timer?.cancel();
   }
 
   void resumeGame() {
-    if (!state.isGameOver) {
+    if (state.status == GameStatus.pause) {
+      state = state.copyWith(status: GameStatus.started);
       _timer = Timer.periodic(const Duration(milliseconds: 500), (timer) {
         _moveDown();
       });
@@ -95,7 +105,7 @@ class GameController extends _$GameController with WidgetsBindingObserver {
     if (state.currentPiece == null) return;
 
     final piece = state.currentPiece!;
-    final rotatedShape = piece.shape; // This needs to be improved
+    final rotatedShape = piece.getRotation(piece.shape);
     if (_isValidPosition(piece.row, piece.col, rotatedShape)) {
       piece.rotate();
       state = state.copyWith(currentPiece: piece);
@@ -133,14 +143,21 @@ class GameController extends _$GameController with WidgetsBindingObserver {
     }
 
     final linesCleared = state.gameBoard.clearLines();
+    final clonedBoard = state.gameBoard.clone();
+    state = state.copyWith(gameBoard: clonedBoard);
     if (linesCleared > 0) {
       state = state.copyWith(score: state.score + linesCleared * 100);
     }
 
     if (piece.row == 0) {
-      state = state.copyWith(isGameOver: true);
+      state = state.copyWith(status: GameStatus.end);
       _timer?.cancel();
+      _highscoreService.saveHighscore(state.score);
     } else {
+      // The board was mutated in-place above. Clone the board so the
+      // new GameState references a different GameBoard instance. This
+      // ensures Riverpod/Flutter detect the change and rebuild UI.
+
       _spawnNewPiece();
     }
   }

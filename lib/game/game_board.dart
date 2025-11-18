@@ -7,6 +7,17 @@ class GameBoard {
     grid = List.generate(rows, (_) => List.generate(columns, (_) => 0));
   }
 
+  /// Returns a deep clone of this GameBoard.
+  GameBoard clone() {
+    final cloned = GameBoard(rows: rows, columns: columns);
+    for (int r = 0; r < rows; r++) {
+      for (int c = 0; c < columns; c++) {
+        cloned.grid[r][c] = grid[r][c];
+      }
+    }
+    return cloned;
+  }
+
   void clear() {
     grid = List.generate(rows, (_) => List.generate(columns, (_) => 0));
   }

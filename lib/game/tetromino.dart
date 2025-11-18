@@ -81,10 +81,27 @@ class Tetromino {
 
   void rotate() {
     _rotation = (_rotation + 1) % 4;
-    shape = _getRotation(shape);
+    shape = getRotation(shape);
   }
 
-  List<List<int>> _getRotation(List<List<int>> matrix) {
+  /// Returns true if the given board cell (row, col) is occupied by this
+  /// tetromino based on its current `row`, `col`, and `shape`.
+  bool checkIsCell(int row, int col) {
+    for (int i = 0; i < shape.length; i++) {
+      for (int j = 0; j < shape[i].length; j++) {
+        if (shape[i][j] == 1) {
+          final cellRow = this.row + i;
+          final cellCol = this.col + j;
+          if (cellRow == row && cellCol == col) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  List<List<int>> getRotation(List<List<int>> matrix) {
     final int rows = matrix.length;
     final int cols = matrix[0].length;
     List<List<int>> rotatedMatrix =

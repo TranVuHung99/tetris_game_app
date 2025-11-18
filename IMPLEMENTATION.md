@@ -6,6 +6,7 @@ This document outlines the steps to implement the Tetris game as described in th
 
 - **Phase 1 (2025-11-17):** Initialized the project, added dependencies (`flutter_riverpod`, `riverpod_generator`, `hive`, `hive_flutter`, `build_runner`), and cleaned up the boilerplate code. The project is now ready for the game logic implementation.
 - **Phase 2 (2025-11-17):** Implemented the core game logic, including the `GameBoard`, `Tetromino`, and `GameController` classes. The `GameController` was updated to use the latest Riverpod API (`Notifier` and `NotifierProvider`). Unit tests for the game logic have been added.
+- **Phase 3 (2025-11-17):** Implemented the UI, including the `GameScreen`, `GameBoardWidget`, and `ControlsWidget`. The UI is connected to the `GameController` using Riverpod.
 
 *Chronological log will be added here as development progresses.*
 
@@ -42,31 +43,40 @@ After this phase, I will:
 
 ## Phase 3: UI Implementation
 
-- [ ] Create the `GameScreen` widget to display the game.
-- [ ] Create the `GameBoardWidget` to render the game board.
-- [ ] Create the `ControlsWidget` for the user controls.
-- [ ] Connect the UI to the `GameController` using Riverpod.
+- [x] Create the `GameScreen` widget to display the game.
+- [x] Create the `GameBoardWidget` to render the game board.
+- [x] Create the `ControlsWidget` for the user controls.
+- [x] Connect the UI to the `GameController` using Riverpod.
 
 After this phase, I will:
-- [ ] Create/modify widget tests for the UI components.
-- [ ] Run `dart fix --apply` and `dart format .`.
-- [ ] Run tests to ensure they all pass.
-- [ ] Use `git diff` to verify changes and create a commit message for your approval.
-- [ ] Wait for your approval before committing and moving on.
+- [x] Create/modify widget tests for the UI components.
+- [x] Run `dart fix --apply` and `dart format .`.
+- [x] Run tests to ensure they all pass.
+- [x] Use `git diff` to verify changes and create a commit message for your approval.
+- [x] Wait for your approval before committing and moving on.
 
 ## Phase 4: Scoring and Data Persistence
 
-- [ ] Implement the scoring system in the `GameController`.
-- [ ] Initialize Hive in `main.dart`.
-- [ ] Create a service to save and retrieve high scores using Hive.
-- [ ] Display the high score on the `GameScreen`.
+- [x] Implement the scoring system in the `GameController`.
+- [x] Initialize Hive in `main.dart`.
+- [x] Create a service to save and retrieve high scores using Hive.
+- [x] Display the high score on the `GameScreen`.
 
 After this phase, I will:
-- [ ] Create/modify unit tests for the scoring and data persistence logic.
-- [ ] Run `dart fix --apply` and `dart format .`.
-- [ ] Run tests to ensure they all pass.
-- [ ] Use `git diff` to verify changes and create a commit message for your approval.
-- [ ] Wait for your approval before committing and moving on.
+- [x] Create/modify unit tests for the scoring and data persistence logic. (Added `test/data_test.dart` which verifies `HighscoreService` behavior.)
+- [x] Run `dart fix --apply` and `dart format .`.
+- [ ] Run full test suite to ensure everything passes (little remaining work may be needed for platform-specific tests).
+- [x] Use `git diff` to verify changes and create a commit message for your approval.
+- [x] Wait for your approval before committing and moving on.
+
+### Notes on Phase 4 work (2025-11-17)
+
+- Implemented line-clear scoring in `GameController` — score increases by 100 per cleared line.
+- Game over handling saves high score via `HighscoreService`.
+- Hive is initialized in `main.dart` using `Hive.initFlutter()` for the app runtime.
+- `HighscoreService` was created to open a Hive box and save/get the highscore.
+- Added `test/data_test.dart` to verify `HighscoreService` saves and retrieves scores. The test was updated to initialize Hive with a temporary directory to avoid depending on `path_provider` during unit tests.
+
 
 ## Phase 5: Finalization
 
